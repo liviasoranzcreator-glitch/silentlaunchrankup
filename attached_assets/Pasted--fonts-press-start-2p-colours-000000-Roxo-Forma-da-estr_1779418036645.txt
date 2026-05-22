@@ -1,0 +1,54 @@
+- fonts - press start 2p
+- colours - #000000
+- **Roxo (Forma da estrela e texto "UP!")**
+    - **HEX:** `~ #8B5CF6` (pode variar ligeiramente dependendo do ponto exato, devido ao gradiente)
+    - **RGB:** `(139, 92, 246)`
+- **Branco (Máscara do personagem e texto "Rank")**
+    - **HEX:** `#FFFFFF`
+    - **RGB:** `(255, 255, 255)`
+- **Preto (Fundo e pupilas)**
+    - **HEX:** `#000000`
+    - **RGB:** `(0, 0, 0)`
+- brand references
+
+### Marcas do Mundo Real (Benchmarking)
+
+- **Discord:** É a referência mais forte aqui. O Discord usa um mascote flat e amigável (o Clyde), foca em comunidades, e tem o "blurple" (um tom entre azul e roxo) com fundo escuro (dark mode) como assinatura visual.
+- **Twitch:** Domina o uso do roxo com preto, trazendo uma pegada nativa do universo gamer, de rankings e de streaming de tecnologia.
+- **Kahoot! / Quizizz:** Plataformas de EdTech que usam cores vibrantes e gamificação para engajar usuários. O conceito de "RankUP!" (subir de nível/ranking) dialoga diretamente com a dinâmica de quizzes competitivos dessas ferramentas.
+- **Duolingo:** Referência máxima no uso de um mascote central 2D para guiar a jornada do usuário e criar conexão emocional durante um processo de aprendizado contínuo.
+
+### 2. Estilo Visual e Estética
+
+- **Retro/Arcade Moderno:** A tipografia pixelada na palavra "Rank" remete aos jogos de 8-bits e arcades antigos, comunicando instantaneamente a ideia de jogo, pontuação e evolução.
+- **Flat Design 2D:** O mascote sem elementos 3D ou jogos pesados de luz e sombra (apenas um leve gradiente na base) mantém a marca limpa, moderna e altamente escalável para interfaces de aplicativos (UI/UX).
+- **Dark Mode Nativo:** O uso do fundo preto faz com que as cores "neon" (o roxo e o branco) saltem aos olhos. É uma estética muito popular entre desenvolvedores e na Geração Z.
+
+### 3. Arquetipos de Marca
+
+- **O Mágico / O Explorador:** Marcas que usam essa paleta e nome geralmente prometem transformação (evoluir de nível) e descoberta.
+- **Tom de Voz:** Costuma ser encorajador, direto, um pouco geek/nerd e focado em conquistas ("Você subiu de nível!", "Novo rank alcançado!").
+
+A sua seleção de referências visuais apresenta uma estética coerente que pode ser descrita como uma mistura de **"Tech Charmosa"** e **"Gamificação Acolhedora"**. É uma estética muito comum em marcas de tecnologia modernas que buscam se afastar de uma imagem fria e puramente corporativa, optando por uma abordagem mais amigável, envolvente e centrada na comunidade.
+
+Aqui estão os detalhes da descrição geral que você pediu:
+
+### Estilo de Ilustração (Illustration Style)
+
+A principal tendência é um **design de personagem amigável e expressivo**. O estilo de ilustração não é uniforme, mas compartilha características fundamentais:
+
+- **Personagens Arredondados e Fofos:** Os mascotes (como a coruja do Duolingo, o fantasma, o cérebro, o robô e as criaturas 3D luminosas) são desenhados com formas arredondadas, olhos grandes e proporções amigáveis. Eles são projetados para criar uma conexão emocional imediata com o usuário.
+- **Variação de 2D para 3D Suave:** O estilo varia de um **2D "flat design"** limpo e nítido (nas capturas de tela da interface do Duolingo e GitHub) para um **3D renderizado suavemente** com aparência de plástico ou gel (nas criaturas luminosas e ícones de pasta/cursor). Ambas as abordagens priorizam superfícies limpas e bordas suaves.
+- **Uso de Gradientes e Iluminação Interna:** Muitos elementos, especialmente os personagens 3D e as formas geométricas abstratas, usam gradientes suaves e iluminação interna para parecerem luminosos, quase como se tivessem uma fonte de luz própria. Isso adiciona uma sensação de profundidade e modernidade.
+- **Ícones Ilustrados:** Ícones de interface e conquistas (como troféus, corações, cenouras) são simplificados, mas coloridos e acolhedores, combinando com o estilo dos mascotes.
+
+### Estética Geral (Overall Aesthetic)
+
+A estética geral é vibrante, digital e convidativa:
+
+- **Paleta de Cores Luminosa:** A paleta de cores é extremamente dominada por tons vibrantes e suaves de **roxo, azul, violeta e rosa**, com acentos de verde limão (característico do Duolingo) e branco para legibilidade. Essas cores são frequentemente contrastadas com fundos escuros (preto ou azul escuro) para criar uma estética "dark mode" vibrante e luminosa.
+- **Design de UI/UX Gamificado:** As capturas de tela da interface do usuário mostram uma clara influência da gamificação: gráficos de radar para progresso, cartões de conquista, barras de progresso, botões proeminentes ("Continue") e desafios (Match Madness). Os elementos da interface (cartões com cantos arredondados, sombras suaves) são limpos e modernos, focados em uma experiência de usuário envolvente.
+- **Temas de Tecnologia e Autoaperfeiçoamento:** A colagem de referências mistura marcas de tecnologia e comunidade (Discord, GitHub, Twitch) com plataformas de aprendizado e desenvolvimento pessoal (Duolingo). A estética une esses temas através da lente de uma tecnologia que ajuda você a evoluir e se conectar.
+- **Atmosfera Jovem e Moderna:** A estética é limpa, digital e jovem, apelando para um público que valoriza o aprendizado, a comunidade online e o autoaperfeiçoamento através da tecnologia. É o "novo rosto" da tecnologia: amigável, acessível e engajadora.
+
+**What to do:**

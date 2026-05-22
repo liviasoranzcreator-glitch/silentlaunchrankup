@@ -1,0 +1,26 @@
+Onboarding Progressivo (Inspirado em Mimo/Duolingo): Em vez de um cadastro longo, o fluxo começa com perguntas simples sobre os objetivos e o nível de experiência do usuário. Isso reduz a carga cognitiva e personaliza a experiência desde o primeiro clique.
+
+Importação de Perfil (Inspirado em Gupy/Linkedin): Integração visual clara para permitir que o usuário pule etapas manuais importando seus dados do LinkedIn ou currículo.
+
+Entrega Imediata de Valor (Inspirado em Brilliant): Antes de pedir senha e email, geramos a trilha personalizada. A tela "Gerando sua trilha..." cria antecipação, seguida pela revelação do roadmap visual. Note a inclusão da recomendação específica para começar com "Análise de Dados com AI", conforme o seu rascunho.
+
+Gamificação e Recompensas: O elemento de "Selo de Verificação" (badge) está visualmente destacado na trilha, criando um incentivo imediato para o usuário concluir o primeiro módulo.
+
+Acesso VIP e Premium: O polimento dos itens de "Acesso VIP" (hackathons, mentoria, etc.) em cards claros, junto com a proposta do "Plano Premium", demonstra claramente a proposta de valor.
+
+Cadastro/Login Tardio: Esta é a principal melhoria de UX. O login/cadastro (baseado no image_2.png) foi movido para o final do processo de onboarding, quando o usuário já está engajado e quer salvar seu progresso.
+
+Refinamento da Interface Final (image_3.png): A tela principal foi redesenhada para ser mais limpa. Como sugerido anteriormente, o menu inferior agora tem 4 itens, com o ícone de notificações movido para o topo, criando uma hierarquia visual mais equilibrada.
+
+Próximos Passos e Propostas de Melhoria
+Para levar este design de média fidelidade para a fidelidade total e garantir que ele funcione tão bem quanto as referências:
+
+Micro-interações de Sucesso: Defina animações específicas. Por exemplo, quando o usuário seleciona um objetivo, o botão deve pulsar. Quando a trilha é gerada, ela deve "desenhar-se" na tela. Quando ele ganha o primeiro badge, deve haver uma explosão de confetes virtuais, como no Duolingo.
+
+Design de Carga Lenta (Brilliant style): A tela "Gerando sua trilha..." deve usar uma animação que simule uma análise complexa sendo feita, para dar peso e valor à personalização resultante.
+
+Teste de Personalidade Profissional (Melhoria 3): No Passo 2, adicione um card proeminente "Ainda inseguro? Faça nosso Teste de Personalidade" (refinando o "Ainda confusa?" do rascunho). Isso pode ser uma trilha de onboarding alternativa.
+
+Otimização do Card de Vaga (Melhoria 4): Para a aba "Explorar", utilize cards deslizantes horizontais e use ícones para as informações técnicas da vaga (ex: um ícone de mapa para localização, um ícone de stack para habilidades), deixando o layout limpo e focando o texto na descrição.
+
+A partir daqui, você pode começar a

@@ -1,0 +1,315 @@
+import React, { useState, useEffect } from 'react';
+import { ChevronDown, Sparkles, Trophy, Target, Zap, Rocket, Gamepad2, BrainCircuit } from 'lucide-react';
+
+// --- CONFIGURAÇÃO DE ESTILOS GLOBAIS E ANIMAÇÕES ---
+const GlobalStyles = () => (
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-arcade {
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    /* Estrelas Animadas de Fundo */
+    .star {
+      position: absolute;
+      background-color: white;
+      border-radius: 50%;
+      animation: twinkle infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Gradiente Roxo Neon */
+    .neon-text {
+      text-shadow: 0 0 10px rgba(139, 92, 246, 0.5), 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+    
+    .glass-card {
+      background: rgba(20, 20, 20, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+  `}</style>
+);
+
+// --- COMPONENTES VISUAIS ---
+
+const ArcadeButton = ({ children, onClick, className = "" }) => (
+  <button
+    onClick={onClick}
+    className={`relative inline-flex items-center justify-center font-arcade text-[10px] sm:text-xs text-white bg-[#8B5CF6] py-4 px-6 md:px-8 rounded-lg uppercase tracking-wider transition-all hover:bg-[#9d74f7] active:translate-y-2 active:shadow-none ${className}`}
+    style={{ boxShadow: '0 6px 0 #5b21b6' }}
+  >
+    {children}
+  </button>
+);
+
+const StarryBackground = () => {
+  const [stars, setStars] = useState([]);
+
+  useEffect(() => {
+    const generateStars = () => {
+      const newStars = Array.from({ length: 100 }).map((_, i) => ({
+        id: i,
+        top: `${Math.random() * 100}%`,
+        left: `${Math.random() * 100}%`,
+        size: `${Math.random() * 3 + 1}px`,
+        duration: `${Math.random() * 3 + 2}s`,
+        delay: `${Math.random() * 2}s`,
+      }));
+      setStars(newStars);
+    };
+    generateStars();
+  }, []);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      {stars.map((star) => (
+        <div
+          key={star.id}
+          className="star"
+          style={{
+            top: star.top,
+            left: star.left,
+            width: star.size,
+            height: star.size,
+            animationDuration: star.duration,
+            animationDelay: star.delay,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
+const FAQItem = ({ question, answer }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="border-b border-[#8B5CF6]/30 last:border-0">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full py-6 flex items-center justify-between text-left focus:outline-none group"
+      >
+        <h3 className="text-sm md:text-base font-semibold text-white group-hover:text-[#8B5CF6] transition-colors pr-4">
+          {question}
+        </h3>
+        <ChevronDown 
+          className={`w-5 h-5 text-[#8B5CF6] transition-transform duration-300 flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`} 
+        />
+      </button>
+      <div 
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}
+      >
+        <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+          {answer}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+// --- DADOS ---
+
+const faqs = [
+  {
+    question: "1. Preciso ser um desenvolvedor sênior para participar do Rockstar?",
+    answer: "Não. Nós buscamos tinkerers — pessoas que gostam de desmontar sistemas para entender como funcionam. Se você tem uma base sólida em lógica, entende a dinâmica de dados (seja via SQL, Power BI ou análises avançadas) e tem facilidade para aprender a plugar ferramentas de IA, você está no lugar certo. O foco é a capacidade de resolver problemas e construir produtos, não apenas escrever linhas de código do zero."
+  },
+  {
+    question: "2. Isso é mais um curso de Inteligência Artificial em vídeo?",
+    answer: "Definitivamente não. O Rockstar não tem catálogos de aulas teóricas passivas. A dinâmica funciona mais como um hackathon contínuo: nós apresentamos um gargalo real de negócios, fornecemos o direcionamento tecnológico e você constrói a solução. Você aprende aplicando sob pressão criativa."
+  },
+  {
+    question: "3. Como funciona a seleção pelo 'Take Home Project'?",
+    answer: "Após você se inscrever na lista de espera VIP, analisaremos seu perfil. Se houver match com a nossa cultura construtora, enviaremos um pequeno desafio técnico para você resolver em casa. Não queremos testar se você decorou fórmulas, mas sim observar como você estrutura um problema complexo, como manipula os dados e como constrói a narrativa da sua solução usando IA."
+  },
+  {
+    question: "4. Quanto tempo preciso dedicar à imersão?",
+    answer: "O programa é part-time, ideal para quem já estuda ou estagia. No entanto, é um ambiente de alto rendimento. Exigimos um comprometimento real com os prazos de entrega dos projetos práticos e engajamento nas sessões de validação das soluções. Você fará a sua gestão de tempo, mas a barra de exigência das entregas é alta."
+  },
+  {
+    question: "5. Quais ferramentas e tecnologias vamos usar na prática?",
+    answer: "O stack varia conforme o desafio, mas o foco é sempre em produtividade e autonomia. Trabalharemos com frameworks de LLMs, agentes autônomos, ferramentas de scraping de dados, automações de processos e ferramentas avançadas de Business Intelligence e visualização para transformar dados soltos em uma narrativa executável."
+  },
+  {
+    question: "6. O Rockstar garante uma contratação ao final do programa?",
+    answer: "Não trabalhamos com promessas vazias. O mercado não contrata certificados, contrata capacidade de execução. O que o Rockstar garante é que você sairá da imersão com um portfólio tecnológico que pouquíssimos candidatos têm, uma visão de negócios afiada e o nosso Selo de Verificação, colocando você em um patamar totalmente diferente nas entrevistas das empresas mais disputadas."
+  },
+  {
+    question: "7. Por que a plataforma está em 'Silent Launch' (lançamento silencioso)?",
+    answer: "Porque qualidade exige controle. Não queremos milhares de curiosos testando a plataforma ao mesmo tempo e gerando ruído. Queremos um grupo inicial seleto e dedicado, que vai trabalhar lado a lado conosco para refinar as trilhas e os desafios antes de abrirmos as portas para o público geral. Os primeiros a entrar serão tratados como membros fundadores."
+  }
+];
+
+// --- COMPONENTE PRINCIPAL ---
+
+export default function App() {
+  return (
+    <div className="relative min-h-screen bg-[#000000] selection:bg-[#8B5CF6] selection:text-white">
+      <GlobalStyles />
+      
+      {/* Navegação */}
+      <nav className="absolute top-0 w-full z-50 px-6 py-6 flex justify-between items-center max-w-7xl mx-auto left-0 right-0">
+        <div className="flex items-center gap-3">
+          {/* Logo Fallback (caso a imagem não carregue, mostra texto) */}
+          <div className="w-10 h-10 bg-[#8B5CF6] rounded-xl flex items-center justify-center transform rotate-12">
+            <div className="w-5 h-2 bg-white rounded-full"></div>
+          </div>
+          <span className="font-arcade text-xl text-white tracking-widest mt-1 neon-text">
+            RankUP
+          </span>
+        </div>
+        <div className="hidden sm:flex items-center gap-2 bg-[#8B5CF6]/20 px-4 py-2 rounded-full border border-[#8B5CF6]/50">
+          <span className="w-2 h-2 bg-[#8B5CF6] rounded-full animate-pulse"></span>
+          <span className="text-xs font-semibold text-[#8B5CF6] uppercase tracking-wider">Silent Launch</span>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <main className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden min-h-[90vh] flex flex-col justify-center">
+        <StarryBackground />
+        
+        {/* Container do Vídeo (Mascote Animado) */}
+        {/* Nota: src="mp_.mp4" aponta para o seu arquivo. Usamos mix-blend-screen para mesclar o fundo preto do video com o fundo da página */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center opacity-60 pointer-events-none">
+          <video 
+            src="mp_.mp4" 
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="w-full max-w-4xl object-cover mix-blend-screen"
+          />
+        </div>
+
+        {/* Gradiente para garantir legibilidade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-[#000000] z-0"></div>
+
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-sm">
+            <Sparkles className="w-4 h-4 text-[#8B5CF6]" />
+            <span className="text-sm text-gray-300">Transforme sua prática em uma experiência imersiva</span>
+          </div>
+          
+          <h1 className="font-arcade text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-8 leading-[1.3] neon-text">
+            SUBINDO DE <span className="text-[#8B5CF6]">NÍVEL</span>
+          </h1>
+          
+          <p className="text-lg md:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto font-medium">
+            Calma, o <span className="text-white font-bold">RankUP!</span> já está chegando para salvar sua carreira.
+          </p>
+          
+          <p className="text-base md:text-lg text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+            Seja um profissional do futuro. Aprenda IA aplicada na sua carreira com cursos práticos. Tudo o que você precisa para arrasar em entrevistas e alavancar seu desempenho no trabalho.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <ArcadeButton className="w-full sm:w-auto">
+              Entrar na Waitlist VIP
+            </ArcadeButton>
+          </div>
+        </div>
+      </main>
+
+      {/* Seção de Features/Proposta de Valor */}
+      <section className="relative z-10 py-24 px-6 bg-gradient-to-b from-[#000000] to-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-arcade text-2xl md:text-3xl text-white mb-6">Alcance Fluência</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+              Ensino dinâmico, real e totalmente personalizado para a sua jornada profissional.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="glass-card p-8 rounded-2xl hover:border-[#8B5CF6]/60 transition-colors">
+              <div className="w-14 h-14 bg-[#8B5CF6]/20 rounded-xl flex items-center justify-center mb-6">
+                <Gamepad2 className="w-7 h-7 text-[#8B5CF6]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">Gamificação Real</h3>
+              <p className="text-gray-400 leading-relaxed">
+                Esqueça aulas monótonas. Ganhe XP, conquiste badges e suba no ranking enquanto resolve problemas de negócios reais.
+              </p>
+            </div>
+
+            <div className="glass-card p-8 rounded-2xl hover:border-[#8B5CF6]/60 transition-colors relative overflow-hidden">
+              <div className="absolute -right-4 -top-4 w-24 h-24 bg-[#8B5CF6]/10 rounded-full blur-2xl"></div>
+              <div className="w-14 h-14 bg-[#8B5CF6]/20 rounded-xl flex items-center justify-center mb-6">
+                <BrainCircuit className="w-7 h-7 text-[#8B5CF6]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">IA Aplicada</h3>
+              <p className="text-gray-400 leading-relaxed">
+                Aprenda a criar agentes autônomos, manipular LLMs e automatizar processos que vão te destacar no mercado.
+              </p>
+            </div>
+
+            <div className="glass-card p-8 rounded-2xl hover:border-[#8B5CF6]/60 transition-colors">
+              <div className="w-14 h-14 bg-[#8B5CF6]/20 rounded-xl flex items-center justify-center mb-6">
+                <Target className="w-7 h-7 text-[#8B5CF6]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">Trilha Personalizada</h3>
+              <p className="text-gray-400 leading-relaxed">
+                Importe seu perfil, defina seus objetivos e receba um roadmap sob medida antes mesmo de criar sua conta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="relative z-10 py-24 px-6">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-arcade text-2xl md:text-3xl text-white mb-4">FAQ</h2>
+            <p className="text-[#8B5CF6] font-semibold tracking-widest uppercase text-sm">Transparência Total</p>
+          </div>
+
+          <div className="glass-card rounded-3xl p-6 md:p-10">
+            {faqs.map((faq, index) => (
+              <FAQItem key={index} question={faq.question} answer={faq.answer} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Bottom & Footer */}
+      <section className="relative z-10 py-24 px-6 border-t border-white/5 bg-gradient-to-t from-[#8B5CF6]/10 to-transparent">
+        <div className="max-w-4xl mx-auto text-center">
+          <Rocket className="w-12 h-12 text-[#8B5CF6] mx-auto mb-8 animate-bounce" />
+          <h2 className="font-arcade text-xl md:text-2xl text-white mb-8 leading-relaxed">
+            PRONTO PARA SE TORNAR UM MEMBRO FUNDADOR?
+          </h2>
+          <ArcadeButton className="mb-16">
+            Garantir Vaga no Rockstar
+          </ArcadeButton>
+
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-gray-500 font-semibold text-sm">
+            <p>Em breve disponível na Apple Store e Google Play.</p>
+            <div className="flex gap-4">
+              <div className="px-4 py-2 border border-gray-700 rounded-lg bg-black hover:border-gray-500 transition-colors cursor-pointer flex items-center gap-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Apple_logo_white.svg" alt="Apple" className="w-4 h-4 opacity-70" />
+                <span>App Store</span>
+              </div>
+              <div className="px-4 py-2 border border-gray-700 rounded-lg bg-black hover:border-gray-500 transition-colors cursor-pointer flex items-center gap-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Google_Play_Arrow_logo.svg" alt="Google Play" className="w-4 h-4 opacity-70" />
+                <span>Google Play</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

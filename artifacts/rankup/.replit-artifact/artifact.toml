@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "RankUP — Landing Page"
+version = "1.0.0"
+id = "artifacts/rankup"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25916
+
+[services.development]
+run = "pnpm --filter @workspace/rankup run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rankup", "run", "build" ]
+publicDir = "artifacts/rankup/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25916"
+BASE_PATH = "/"
